@@ -1,0 +1,27 @@
+- name: Collect fleet health
+  hosts: myhosts
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Check uptime
+      ansible.builtin.command: uptime
+      register: uptime_result
+      changed_when: false
+
+    - name: Check root disk
+      ansible.builtin.command: df -Pm /
+      register: disk_result
+      changed_when: false
+
+    - name: Save health report locally
+      ansible.builtin.copy:
+        content: |
+          host={{ inventory_hostname }}
+          os={{ ansible_distribution }} {{ ansible_distribution_version }}
+          kernel={{ ansible_kernel }}
+          memory_mb={{ ansible_memtotal_mb }}
+          uptime={{ uptime_result.stdout }}
+          disk={{ disk_result.stdout | replace('\n', ' | ') }}
+        dest: "reports/{{ inventory_hostname }}_health.txt"
+      delegate_to: localhost

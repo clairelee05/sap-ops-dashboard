@@ -1,0 +1,1 @@
+{"host": "node2", "status": "up", "os": "Ubuntu 24.04", "kernel": "6.6.87.2-microsoft-standard-WSL2", "memory_mb": 7690, "disk_raw": "Filesystem     1048576-blocks  Used Available Capacity Mounted on\noverlay               1031019  9814    968760       2% /", "updates_available": 0, "ssh_running": true}

@@ -1,0 +1,14 @@
+- name: Remediate missing baseline packages
+  hosts: myhosts
+  gather_facts: true
+  become: true
+
+  vars_files:
+    - ../vars/baseline.yml
+
+  tasks:
+    - name: Install required packages
+      ansible.builtin.apt:
+        name: "{{ required_packages }}"
+        state: present
+        update_cache: true  

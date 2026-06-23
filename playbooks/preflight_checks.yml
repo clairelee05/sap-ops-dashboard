@@ -1,0 +1,33 @@
+- name: Preflight checks before maintenance
+  hosts: myhosts
+  gather_facts: true
+  become: true
+
+  vars:
+    min_memory_mb: 128
+    required_free_mb: 100
+
+  tasks:
+    - name: Check connectivity
+      ansible.builtin.ping:
+
+    - name: Check memory
+      ansible.builtin.assert:
+        that:
+          - ansible_memtotal_mb >= min_memory_mb
+        fail_msg: "Not enough memory on {{ inventory_hostname }}"
+
+    - name: Check disk space
+      ansible.builtin.command: df -Pm /
+      register: root_df
+      changed_when: false
+
+    - name: Extract free space
+      ansible.builtin.set_fact:
+        root_available_mb: "{{ root_df.stdout_lines[1].split()[3] | int }}"
+
+    - name: Validate free disk
+      ansible.builtin.assert:
+        that:
+          - root_available_mb | int >= required_free_mb
+        fail_msg: "Not enough disk space on {{ inventory_hostname }}"

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SAP Ops Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    .cards { display: flex; gap: 20px; margin-bottom: 30px; }
+    .card { padding: 20px; border: 1px solid #ccc; border-radius: 8px; width: 200px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #f2f2f2; }
+    .bad { color: red; font-weight: bold; }
+    .good { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>SAP Operations Dashboard</h1>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Total Hosts</h3>
+      <p>{{ total }}</p>
+    </div>
+    <div class="card">
+      <h3>Down</h3>
+      <p>{{ down }}</p>
+    </div>
+    <div class="card">
+      <h3>Need Updates</h3>
+      <p>{{ needs_updates }}</p>
+    </div>
+    <div class="card">
+      <h3>SSH Issues</h3>
+      <p>{{ ssh_failed }}</p>
+    </div>
+  </div>
+
+  <table>
+    <tr>
+      <th>Host</th>
+      <th>Status</th>
+      <th>OS</th>
+      <th>Memory MB</th>
+      <th>Updates</th>
+      <th>SSH</th>
+      <th>Disk</th>
+    </tr>
+
+    {% for host in hosts %}
+    <tr>
+      <td>{{ host.host }}</td>
+      <td class="{{ 'good' if host.status == 'up' else 'bad' }}">
+        {{ host.status }}
+      </td>
+      <td>{{ host.os }}</td>
+      <td>{{ host.memory_mb }}</td>
+      <td class="{{ 'bad' if host.updates_available > 0 else 'good' }}">
+        {{ host.updates_available }}
+      </td>
+      <td class="{{ 'good' if host.ssh_running else 'bad' }}">
+        {{ 'running' if host.ssh_running else 'failed' }}
+      </td>
+      <td>{{ host.disk_raw }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

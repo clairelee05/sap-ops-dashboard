@@ -1,0 +1,28 @@
+- name: Generate host reports
+  hosts: myhosts
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Ensure reports directory exists
+      ansible.builtin.file:
+        path: ../reports
+        state: directory
+        mode: '0755'
+      delegate_to: localhost
+      run_once: true
+
+    - name: Save host report locally
+      ansible.builtin.copy:
+        content: |
+          Host Report
+          ===========
+          Host: {{ inventory_hostname }}
+          OS: {{ ansible_distribution }} {{ ansible_distribution_version }}
+          Kernel: {{ ansible_kernel }}
+          Memory: {{ ansible_memtotal_mb }} MB
+          Architecture: {{ ansible_architecture }}
+
+          Status: reachable
+        dest: "../reports/{{ inventory_hostname }}.txt"
+      delegate_to: localhost

@@ -1,0 +1,25 @@
+- name: Check certificate expiration
+  hosts: myhosts
+  gather_facts: false
+  become: true
+
+  vars:
+    cert_path: /etc/ssl/certs/ssl-cert-snakeoil.pem
+
+  tasks:
+    - name: Check certificate end date
+      ansible.builtin.command:
+        cmd: "openssl x509 -enddate -noout -in {{ cert_path }}"
+      register: cert_result
+      changed_when: false
+      failed_when: false
+
+    - name: Save certificate report locally
+      ansible.builtin.copy:
+        content: |
+          host={{ inventory_hostname }}
+          cert_path={{ cert_path }}
+          cert_status={{ 'found' if cert_result.rc == 0 else 'missing_or_invalid' }}
+          expiry={{ cert_result.stdout | default('N/A') }}
+        dest: "reports/{{ inventory_hostname }}_cert.txt"
+      delegate_to: localhost

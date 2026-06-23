@@ -1,0 +1,26 @@
+- name: Check critical services
+  hosts: myhosts
+  gather_facts: false
+  become: true
+
+  vars:
+    critical_services:
+      - ssh
+
+  tasks:
+    - name: Check service status
+      ansible.builtin.command: "systemctl is-active {{ item }}"
+      loop: "{{ critical_services }}"
+      register: service_results
+      changed_when: false
+      failed_when: false
+
+    - name: Save service report locally
+      ansible.builtin.copy:
+        content: |
+          host={{ inventory_hostname }}
+          {% for result in service_results.results %}
+          service={{ result.item }} status={{ result.stdout | default('unknown') }}
+          {% endfor %}
+        dest: "reports/{{ inventory_hostname }}_services.txt"
+      delegate_to: localhost

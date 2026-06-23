@@ -1,0 +1,56 @@
+- name: Generate dashboard data
+  hosts: myhosts
+  gather_facts: true
+  become: false
+
+  tasks:
+    - name: Clear old dashboard JSON files
+      ansible.builtin.file:
+        path: reports/json
+        state: absent
+      delegate_to: localhost
+      become: false
+      run_once: true
+
+    - name: Recreate dashboard JSON directory
+      ansible.builtin.file:
+        path: reports/json
+        state: directory
+        mode: '0755'
+      delegate_to: localhost
+      become: false
+      run_once: true
+
+    - name: Check root disk usage
+      ansible.builtin.command: df -Pm /
+      register: disk_result
+      changed_when: false
+
+    - name: Check pending updates
+      ansible.builtin.command: apt list --upgradable
+      register: updates_result
+      changed_when: false
+      failed_when: false
+
+    - name: Check SSH process
+      ansible.builtin.command: pgrep sshd
+      register: sshd_result
+      changed_when: false
+      failed_when: false
+
+    - name: Save host dashboard JSON
+      ansible.builtin.copy:
+        content: |
+          {
+            "host": "{{ inventory_hostname }}",
+            "status": "up",
+            "os": "{{ ansible_distribution }} {{ ansible_distribution_version }}",
+            "kernel": "{{ ansible_kernel }}",
+            "memory_mb": {{ ansible_memtotal_mb }},
+            "disk_raw": {{ disk_result.stdout | to_json }},
+            "updates_available": {{ (updates_result.stdout_lines | length) - 1 }},
+            "ssh_running": {{ 'true' if sshd_result.rc == 0 else 'false' }}
+          }
+        dest: "../reports/json/{{ inventory_hostname }}.json"
+      delegate_to: localhost
+      become: false

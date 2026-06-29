@@ -1,0 +1,18 @@
+{
+  "host": "acme-dev-web-0038",
+  "customer": "Acme Pharma",
+  "landscape": "DEV",
+  "role": "web",
+  "status": "up",
+  "cloud": "Azure",
+  "region": "eu-central-1",
+  "os": "RHEL 9.5",
+  "kernel": "5.14.0-503.38.1.el9_5.x86_64",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 65536,
+  "updates_available": 25,
+  "ssh_running": true,
+  "disk_used_percent": 92,
+  "cert_days_remaining": 168,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

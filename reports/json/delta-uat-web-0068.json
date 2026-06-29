@@ -1,0 +1,18 @@
+{
+  "host": "delta-uat-web-0068",
+  "customer": "Delta Utilities",
+  "landscape": "UAT",
+  "role": "web",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "us-east-1",
+  "os": "RHEL 8.10",
+  "kernel": "4.18.0-553.34.1.el8_10.x86_64",
+  "sap_version": "NetWeaver 7.50",
+  "memory_mb": 16384,
+  "updates_available": 45,
+  "ssh_running": true,
+  "disk_used_percent": 37,
+  "cert_days_remaining": 177,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

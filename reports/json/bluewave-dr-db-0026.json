@@ -1,0 +1,18 @@
+{
+  "host": "bluewave-dr-db-0026",
+  "customer": "BlueWave Retail",
+  "landscape": "DR",
+  "role": "db",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "us-west-2",
+  "os": "Ubuntu 24.04",
+  "kernel": "6.8.0-55-generic",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 8192,
+  "updates_available": 0,
+  "ssh_running": true,
+  "disk_used_percent": 38,
+  "cert_days_remaining": 106,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "host": "fabrikam-uat-app-0041",
+  "customer": "Fabrikam Energy",
+  "landscape": "UAT",
+  "role": "app",
+  "status": "up",
+  "cloud": "Azure",
+  "region": "us-west-2",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 32768,
+  "updates_available": 0,
+  "ssh_running": true,
+  "disk_used_percent": 26,
+  "cert_days_remaining": 161,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "host": "northwind-dr-central-services-0033",
+  "customer": "Northwind Health",
+  "landscape": "DR",
+  "role": "central-services",
+  "status": "warning",
+  "cloud": "Azure",
+  "region": "eu-central-1",
+  "os": "RHEL 9.5",
+  "kernel": "5.14.0-503.38.1.el9_5.x86_64",
+  "sap_version": "S/4HANA 2021",
+  "memory_mb": 8192,
+  "updates_available": 15,
+  "ssh_running": true,
+  "disk_used_percent": 75,
+  "cert_days_remaining": 142,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

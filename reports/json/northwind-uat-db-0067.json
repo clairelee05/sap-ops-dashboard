@@ -1,0 +1,18 @@
+{
+  "host": "northwind-uat-db-0067",
+  "customer": "Northwind Health",
+  "landscape": "UAT",
+  "role": "db",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "us-east-1",
+  "os": "SLES 15 SP5",
+  "kernel": "5.14.21-150500.55.52-default",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 65536,
+  "updates_available": 26,
+  "ssh_running": true,
+  "disk_used_percent": 97,
+  "cert_days_remaining": 25,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

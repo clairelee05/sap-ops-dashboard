@@ -1,0 +1,18 @@
+{
+  "host": "globex-prd-web-0010",
+  "customer": "Globex Logistics",
+  "landscape": "PRD",
+  "role": "web",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "us-east-1",
+  "os": "SLES 15 SP5",
+  "kernel": "5.14.21-150500.55.52-default",
+  "sap_version": "NetWeaver 7.50",
+  "memory_mb": 16384,
+  "updates_available": 17,
+  "ssh_running": true,
+  "disk_used_percent": 71,
+  "cert_days_remaining": 114,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

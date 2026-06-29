@@ -1,0 +1,18 @@
+{
+  "host": "evergreen-prd-router-0099",
+  "customer": "Evergreen Foods",
+  "landscape": "PRD",
+  "role": "router",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "us-east-1",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "NetWeaver 7.50",
+  "memory_mb": 65536,
+  "updates_available": 9,
+  "ssh_running": true,
+  "disk_used_percent": 95,
+  "cert_days_remaining": 23,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

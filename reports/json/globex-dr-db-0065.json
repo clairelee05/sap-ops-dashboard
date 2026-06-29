@@ -1,0 +1,18 @@
+{
+  "host": "globex-dr-db-0065",
+  "customer": "Globex Logistics",
+  "landscape": "DR",
+  "role": "db",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "us-east-1",
+  "os": "RHEL 8.10",
+  "kernel": "4.18.0-553.34.1.el8_10.x86_64",
+  "sap_version": "BW/4HANA 2021",
+  "memory_mb": 65536,
+  "updates_available": 35,
+  "ssh_running": true,
+  "disk_used_percent": 63,
+  "cert_days_remaining": 14,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

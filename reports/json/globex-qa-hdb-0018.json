@@ -1,0 +1,18 @@
+{
+  "host": "globex-qa-hdb-0018",
+  "customer": "Globex Logistics",
+  "landscape": "QA",
+  "role": "hdb",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "ap-northeast-2",
+  "os": "SLES 15 SP5",
+  "kernel": "5.14.21-150500.55.52-default",
+  "sap_version": "S/4HANA 2023",
+  "memory_mb": 8192,
+  "updates_available": 35,
+  "ssh_running": true,
+  "disk_used_percent": 34,
+  "cert_days_remaining": 32,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

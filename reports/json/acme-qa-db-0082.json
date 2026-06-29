@@ -1,0 +1,18 @@
+{
+  "host": "acme-qa-db-0082",
+  "customer": "Acme Pharma",
+  "landscape": "QA",
+  "role": "db",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "ap-northeast-2",
+  "os": "RHEL 8.10",
+  "kernel": "4.18.0-553.34.1.el8_10.x86_64",
+  "sap_version": "BW/4HANA 2021",
+  "memory_mb": 65536,
+  "updates_available": 0,
+  "ssh_running": true,
+  "disk_used_percent": 95,
+  "cert_days_remaining": 135,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

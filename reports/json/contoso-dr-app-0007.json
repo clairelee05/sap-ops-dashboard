@@ -1,0 +1,18 @@
+{
+  "host": "contoso-dr-app-0007",
+  "customer": "Contoso Manufacturing",
+  "landscape": "DR",
+  "role": "app",
+  "status": "warning",
+  "cloud": "AWS",
+  "region": "eu-central-1",
+  "os": "SLES 15 SP5",
+  "kernel": "5.14.21-150500.55.52-default",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 131072,
+  "updates_available": 12,
+  "ssh_running": true,
+  "disk_used_percent": 84,
+  "cert_days_remaining": 19,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

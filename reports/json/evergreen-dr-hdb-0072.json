@@ -1,0 +1,18 @@
+{
+  "host": "evergreen-dr-hdb-0072",
+  "customer": "Evergreen Foods",
+  "landscape": "DR",
+  "role": "hdb",
+  "status": "warning",
+  "cloud": "Azure",
+  "region": "us-east-1",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "BW/4HANA 2021",
+  "memory_mb": 32768,
+  "updates_available": 19,
+  "ssh_running": true,
+  "disk_used_percent": 65,
+  "cert_days_remaining": 52,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

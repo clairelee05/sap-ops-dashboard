@@ -1,0 +1,18 @@
+{
+  "host": "contoso-uat-hdb-0030",
+  "customer": "Contoso Manufacturing",
+  "landscape": "UAT",
+  "role": "hdb",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "us-east-1",
+  "os": "RHEL 8.10",
+  "kernel": "4.18.0-553.34.1.el8_10.x86_64",
+  "sap_version": "S/4HANA 2021",
+  "memory_mb": 32768,
+  "updates_available": 13,
+  "ssh_running": true,
+  "disk_used_percent": 37,
+  "cert_days_remaining": -7,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

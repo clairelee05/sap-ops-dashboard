@@ -1,0 +1,18 @@
+{
+  "host": "acme-dr-web-0047",
+  "customer": "Acme Pharma",
+  "landscape": "DR",
+  "role": "web",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "us-east-1",
+  "os": "SLES 15 SP5",
+  "kernel": "5.14.21-150500.55.52-default",
+  "sap_version": "S/4HANA 2021",
+  "memory_mb": 65536,
+  "updates_available": 1,
+  "ssh_running": true,
+  "disk_used_percent": 28,
+  "cert_days_remaining": 137,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "host": "contoso-prd-web-0015",
+  "customer": "Contoso Manufacturing",
+  "landscape": "PRD",
+  "role": "web",
+  "status": "up",
+  "cloud": "Azure",
+  "region": "us-west-2",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "S/4HANA 2023",
+  "memory_mb": 131072,
+  "updates_available": 16,
+  "ssh_running": true,
+  "disk_used_percent": 36,
+  "cert_days_remaining": 133,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

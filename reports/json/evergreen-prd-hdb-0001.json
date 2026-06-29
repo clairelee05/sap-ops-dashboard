@@ -1,0 +1,18 @@
+{
+  "host": "evergreen-prd-hdb-0001",
+  "customer": "Evergreen Foods",
+  "landscape": "PRD",
+  "role": "hdb",
+  "status": "up",
+  "cloud": "Azure",
+  "region": "ap-northeast-2",
+  "os": "RHEL 9.5",
+  "kernel": "5.14.0-503.38.1.el9_5.x86_64",
+  "sap_version": "BW/4HANA 2021",
+  "memory_mb": 8192,
+  "updates_available": 9,
+  "ssh_running": false,
+  "disk_used_percent": 34,
+  "cert_days_remaining": 3,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

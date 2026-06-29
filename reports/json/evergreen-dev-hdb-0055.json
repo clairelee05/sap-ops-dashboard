@@ -1,0 +1,18 @@
+{
+  "host": "evergreen-dev-hdb-0055",
+  "customer": "Evergreen Foods",
+  "landscape": "DEV",
+  "role": "hdb",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "ap-northeast-2",
+  "os": "Ubuntu 24.04",
+  "kernel": "6.8.0-55-generic",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 32768,
+  "updates_available": 17,
+  "ssh_running": true,
+  "disk_used_percent": 92,
+  "cert_days_remaining": 164,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

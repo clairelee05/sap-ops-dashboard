@@ -1,0 +1,18 @@
+{
+  "host": "northwind-qa-web-0017",
+  "customer": "Northwind Health",
+  "landscape": "QA",
+  "role": "web",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "eu-central-1",
+  "os": "RHEL 8.10",
+  "kernel": "4.18.0-553.34.1.el8_10.x86_64",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 16384,
+  "updates_available": 5,
+  "ssh_running": true,
+  "disk_used_percent": 39,
+  "cert_days_remaining": 0,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

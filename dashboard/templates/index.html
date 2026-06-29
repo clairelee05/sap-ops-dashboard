@@ -1,68 +1,254 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>SAP Ops Dashboard</title>
+  <title>SAP Operations Dashboard</title>
+
   <style>
-    body { font-family: Arial, sans-serif; margin: 30px; }
-    .cards { display: flex; gap: 20px; margin-bottom: 30px; }
-    .card { padding: 20px; border: 1px solid #ccc; border-radius: 8px; width: 200px; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border: 1px solid #ddd; padding: 8px; }
-    th { background: #f2f2f2; }
-    .bad { color: red; font-weight: bold; }
-    .good { color: green; font-weight: bold; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      width: 180px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #fafafa;
+      box-shadow: 0 2px 4px rgba(0,0,0,.08);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 28px;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background: #f2f2f2;
+    }
+
+    .good {
+      color: green;
+      font-weight: bold;
+    }
+
+    .bad {
+      color: red;
+      font-weight: bold;
+    }
+
+    .warning {
+      color: orange;
+      font-weight: bold;
+    }
   </style>
 </head>
-<body>
-  <h1>SAP Operations Dashboard</h1>
 
-  <div class="cards">
-    <div class="card">
-      <h3>Total Hosts</h3>
-      <p>{{ total }}</p>
-    </div>
-    <div class="card">
-      <h3>Down</h3>
-      <p>{{ down }}</p>
-    </div>
-    <div class="card">
-      <h3>Need Updates</h3>
-      <p>{{ needs_updates }}</p>
-    </div>
-    <div class="card">
-      <h3>SSH Issues</h3>
-      <p>{{ ssh_failed }}</p>
-    </div>
+<body>
+
+<h1>SAP Operations Dashboard</h1>
+<p>
+  <a href="/grafana" target="_blank">Open Grafana Dashboard</a>
+</p>
+
+<div class="cards">
+
+  <div class="card">
+    <h3>Total Hosts</h3>
+    <p id="total">{{ total }}</p>
   </div>
 
-  <table>
-    <tr>
-      <th>Host</th>
-      <th>Status</th>
-      <th>OS</th>
-      <th>Memory MB</th>
-      <th>Updates</th>
-      <th>SSH</th>
-      <th>Disk</th>
-    </tr>
+  <div class="card">
+    <h3>Down</h3>
+    <p id="down">{{ down }}</p>
+  </div>
 
-    {% for host in hosts %}
-    <tr>
-      <td>{{ host.host }}</td>
-      <td class="{{ 'good' if host.status == 'up' else 'bad' }}">
-        {{ host.status }}
-      </td>
-      <td>{{ host.os }}</td>
-      <td>{{ host.memory_mb }}</td>
-      <td class="{{ 'bad' if host.updates_available > 0 else 'good' }}">
-        {{ host.updates_available }}
-      </td>
-      <td class="{{ 'good' if host.ssh_running else 'bad' }}">
-        {{ 'running' if host.ssh_running else 'failed' }}
-      </td>
-      <td>{{ host.disk_raw }}</td>
-    </tr>
-    {% endfor %}
-  </table>
+  <div class="card">
+    <h3>Need Updates</h3>
+    <p id="needs-updates">{{ needs_updates }}</p>
+  </div>
+
+  <div class="card">
+    <h3>SSH Issues</h3>
+    <p id="ssh-failed">{{ ssh_failed }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Disk Critical</h3>
+    <p id="disk-critical">{{ disk_critical }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Certs Expiring</h3>
+    <p id="cert-expiring">{{ cert_expiring }}</p>
+  </div>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+  <th>Host</th>
+  <th>Customer</th>
+  <th>Status</th>
+  <th>OS</th>
+  <th>Memory MB</th>
+  <th>Updates</th>
+  <th>SSH</th>
+  <th>Disk Used %</th>
+  <th>Cert Days Left</th>
+</tr>
+</thead>
+
+<tbody id="hosts-table-body">
+
+{% for host in hosts %}
+<tr>
+
+<td>{{ host.host }}</td>
+
+<td>{{ host.customer }}</td>
+
+<td class="{{ 'good' if host.status == 'up' else 'bad' }}">
+{{ host.status }}
+</td>
+
+<td>{{ host.os }}</td>
+
+<td>{{ host.memory_mb }}</td>
+
+<td class="{{ 'bad' if host.updates_available > 0 else 'good' }}">
+{{ host.updates_available }}
+</td>
+
+<td class="{{ 'good' if host.ssh_running else 'bad' }}">
+{{ 'running' if host.ssh_running else 'failed' }}
+</td>
+
+<td class="{{ 'bad' if host.disk_used_percent >= 90 else 'good' if host.disk_used_percent < 80 else 'warning' }}">
+{{ host.disk_used_percent }}
+</td>
+
+<td class="{{ 'bad' if host.cert_days_remaining <= 30 else 'good' if host.cert_days_remaining > 60 else 'warning' }}">
+{{ host.cert_days_remaining }}
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<script>
+
+async function loadHosts() {
+
+    try {
+
+        const response = await fetch("/api/hosts");
+
+        const data = await response.json();
+
+        const hosts = data.hosts;
+        const summary = data.summary;
+
+        // Update summary cards
+
+        document.getElementById("total").textContent = summary.total;
+        document.getElementById("down").textContent = summary.down;
+        document.getElementById("needs-updates").textContent = summary.needs_updates;
+        document.getElementById("ssh-failed").textContent = summary.ssh_failed;
+        document.getElementById("disk-critical").textContent = summary.disk_critical;
+        document.getElementById("cert-expiring").textContent = summary.cert_expiring;
+
+        // Update table
+
+        const tbody = document.getElementById("hosts-table-body");
+
+        tbody.innerHTML = "";
+
+        hosts.forEach(host => {
+
+            let statusClass =
+                host.status === "up" ? "good" :
+                host.status === "warning" ? "warning" :
+                "bad";
+
+            let updatesClass =
+                host.updates_available > 0 ? "bad" : "good";
+
+            let sshClass =
+                host.ssh_running ? "good" : "bad";
+
+            let diskClass =
+                host.disk_used_percent >= 90 ? "bad" :
+                host.disk_used_percent < 80 ? "good" : "warning";
+
+            let certClass =
+                host.cert_days_remaining <= 30 ? "bad" :
+                host.cert_days_remaining > 60 ? "good" : "warning";
+
+            tbody.insertAdjacentHTML("beforeend", `
+<tr>
+<td>${host.host}</td>
+<td>${host.customer}</td>
+<td class="${statusClass}">${host.status}</td>
+<td>${host.os}</td>
+<td>${host.memory_mb}</td>
+<td class="${updatesClass}">${host.updates_available}</td>
+<td class="${sshClass}">
+${host.ssh_running ? "running" : "failed"}
+</td>
+<td class="${diskClass}">
+${host.disk_used_percent}
+</td>
+<td class="${certClass}">
+${host.cert_days_remaining}
+</td>
+</tr>
+`);
+        });
+
+    }
+    catch (err) {
+        console.error("Unable to refresh dashboard:", err);
+    }
+}
+
+// Initial load
+loadHosts();
+
+// Refresh every 5 seconds
+setInterval(loadHosts, 5000);
+
+</script>
+
 </body>
 </html>

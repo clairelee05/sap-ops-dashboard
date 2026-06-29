@@ -1,19 +1,45 @@
----
-  services:
-    node1:
-      build: .
-      container_name: ansible-node1
-      ports:
-        - "2221:22"
+version: "3.9"
 
-    node2:
-      build: .
-      container_name: ansible-node2
-      ports:
-        - "2222:22"
+services:
+  node1:
+    build: .
+    container_name: ansible-node1
+    ports:
+      - "2221:22"
 
-    node3:
-      build: .
-      container_name: ansible-node3
-      ports:
-        - "2223:22"
+  node2:
+    build: .
+    container_name: ansible-node2
+    ports:
+      - "2222:22"
+
+  node3:
+    build: .
+    container_name: ansible-node3
+    ports:
+      - "2223:22"
+
+  postgres:
+    image: postgres:16
+    container_name: sap-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sapuser
+      POSTGRES_PASSWORD: sappass
+      POSTGRES_DB: sapdashboard
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d
+    
+  grafana:
+    image: grafana/grafana:latest
+    container_name: sap-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana-data:/var/lib/grafana
+    depends_on:
+      - postgres

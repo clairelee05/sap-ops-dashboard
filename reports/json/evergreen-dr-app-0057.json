@@ -1,0 +1,18 @@
+{
+  "host": "evergreen-dr-app-0057",
+  "customer": "Evergreen Foods",
+  "landscape": "DR",
+  "role": "app",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "eu-central-1",
+  "os": "RHEL 9.5",
+  "kernel": "5.14.0-503.38.1.el9_5.x86_64",
+  "sap_version": "NetWeaver 7.50",
+  "memory_mb": 131072,
+  "updates_available": 3,
+  "ssh_running": true,
+  "disk_used_percent": 35,
+  "cert_days_remaining": 0,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

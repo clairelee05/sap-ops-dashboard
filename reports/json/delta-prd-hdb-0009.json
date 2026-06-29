@@ -1,0 +1,18 @@
+{
+  "host": "delta-prd-hdb-0009",
+  "customer": "Delta Utilities",
+  "landscape": "PRD",
+  "role": "hdb",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "eu-central-1",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "S/4HANA 2023",
+  "memory_mb": 32768,
+  "updates_available": 5,
+  "ssh_running": true,
+  "disk_used_percent": 64,
+  "cert_days_remaining": 37,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

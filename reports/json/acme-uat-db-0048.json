@@ -1,0 +1,18 @@
+{
+  "host": "acme-uat-db-0048",
+  "customer": "Acme Pharma",
+  "landscape": "UAT",
+  "role": "db",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "us-west-2",
+  "os": "SLES 15 SP5",
+  "kernel": "5.14.21-150500.55.52-default",
+  "sap_version": "S/4HANA 2021",
+  "memory_mb": 65536,
+  "updates_available": 23,
+  "ssh_running": true,
+  "disk_used_percent": 53,
+  "cert_days_remaining": 141,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

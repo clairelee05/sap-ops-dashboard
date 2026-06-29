@@ -1,0 +1,18 @@
+{
+  "host": "contoso-dr-router-0051",
+  "customer": "Contoso Manufacturing",
+  "landscape": "DR",
+  "role": "router",
+  "status": "warning",
+  "cloud": "GCP",
+  "region": "us-west-2",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "S/4HANA 2023",
+  "memory_mb": 131072,
+  "updates_available": 42,
+  "ssh_running": true,
+  "disk_used_percent": 60,
+  "cert_days_remaining": 111,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

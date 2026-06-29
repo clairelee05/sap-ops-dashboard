@@ -1,0 +1,18 @@
+{
+  "host": "delta-qa-router-0050",
+  "customer": "Delta Utilities",
+  "landscape": "QA",
+  "role": "router",
+  "status": "up",
+  "cloud": "Azure",
+  "region": "eu-central-1",
+  "os": "Ubuntu 24.04",
+  "kernel": "6.8.0-55-generic",
+  "sap_version": "BW/4HANA 2021",
+  "memory_mb": 32768,
+  "updates_available": 0,
+  "ssh_running": true,
+  "disk_used_percent": 44,
+  "cert_days_remaining": 105,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "host": "northwind-prd-hdb-0092",
+  "customer": "Northwind Health",
+  "landscape": "PRD",
+  "role": "hdb",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "eu-central-1",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "S/4HANA 2021",
+  "memory_mb": 131072,
+  "updates_available": 1,
+  "ssh_running": true,
+  "disk_used_percent": 95,
+  "cert_days_remaining": 158,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

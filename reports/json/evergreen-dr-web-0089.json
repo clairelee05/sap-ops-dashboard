@@ -1,0 +1,18 @@
+{
+  "host": "evergreen-dr-web-0089",
+  "customer": "Evergreen Foods",
+  "landscape": "DR",
+  "role": "web",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "us-east-1",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "NetWeaver 7.50",
+  "memory_mb": 32768,
+  "updates_available": 35,
+  "ssh_running": true,
+  "disk_used_percent": 59,
+  "cert_days_remaining": 179,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

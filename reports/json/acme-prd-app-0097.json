@@ -1,0 +1,18 @@
+{
+  "host": "acme-prd-app-0097",
+  "customer": "Acme Pharma",
+  "landscape": "PRD",
+  "role": "app",
+  "status": "up",
+  "cloud": "Azure",
+  "region": "eu-central-1",
+  "os": "Ubuntu 24.04",
+  "kernel": "6.8.0-55-generic",
+  "sap_version": "S/4HANA 2023",
+  "memory_mb": 8192,
+  "updates_available": 43,
+  "ssh_running": true,
+  "disk_used_percent": 42,
+  "cert_days_remaining": -6,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

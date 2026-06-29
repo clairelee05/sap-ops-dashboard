@@ -1,0 +1,18 @@
+{
+  "host": "globex-dr-hdb-0077",
+  "customer": "Globex Logistics",
+  "landscape": "DR",
+  "role": "hdb",
+  "status": "up",
+  "cloud": "Azure",
+  "region": "us-west-2",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 32768,
+  "updates_available": 16,
+  "ssh_running": true,
+  "disk_used_percent": 69,
+  "cert_days_remaining": 10,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

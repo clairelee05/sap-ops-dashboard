@@ -1,0 +1,18 @@
+{
+  "host": "contoso-qa-web-0049",
+  "customer": "Contoso Manufacturing",
+  "landscape": "QA",
+  "role": "web",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "us-west-2",
+  "os": "RHEL 8.10",
+  "kernel": "4.18.0-553.34.1.el8_10.x86_64",
+  "sap_version": "BW/4HANA 2021",
+  "memory_mb": 131072,
+  "updates_available": 18,
+  "ssh_running": true,
+  "disk_used_percent": 31,
+  "cert_days_remaining": 44,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

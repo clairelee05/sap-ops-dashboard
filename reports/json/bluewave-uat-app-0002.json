@@ -1,0 +1,18 @@
+{
+  "host": "bluewave-uat-app-0002",
+  "customer": "BlueWave Retail",
+  "landscape": "UAT",
+  "role": "app",
+  "status": "up",
+  "cloud": "Azure",
+  "region": "ap-northeast-2",
+  "os": "RHEL 9.5",
+  "kernel": "5.14.0-503.38.1.el9_5.x86_64",
+  "sap_version": "NetWeaver 7.50",
+  "memory_mb": 131072,
+  "updates_available": 3,
+  "ssh_running": true,
+  "disk_used_percent": 34,
+  "cert_days_remaining": 7,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

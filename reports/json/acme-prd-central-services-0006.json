@@ -1,0 +1,18 @@
+{
+  "host": "acme-prd-central-services-0006",
+  "customer": "Acme Pharma",
+  "landscape": "PRD",
+  "role": "central-services",
+  "status": "warning",
+  "cloud": "GCP",
+  "region": "ap-northeast-2",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "S/4HANA 2021",
+  "memory_mb": 65536,
+  "updates_available": 17,
+  "ssh_running": true,
+  "disk_used_percent": 39,
+  "cert_days_remaining": -3,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

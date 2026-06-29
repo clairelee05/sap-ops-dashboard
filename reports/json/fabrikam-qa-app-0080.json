@@ -1,0 +1,18 @@
+{
+  "host": "fabrikam-qa-app-0080",
+  "customer": "Fabrikam Energy",
+  "landscape": "QA",
+  "role": "app",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "eu-central-1",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "S/4HANA 2023",
+  "memory_mb": 8192,
+  "updates_available": 45,
+  "ssh_running": true,
+  "disk_used_percent": 78,
+  "cert_days_remaining": -2,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

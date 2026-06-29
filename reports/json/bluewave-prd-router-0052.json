@@ -1,0 +1,18 @@
+{
+  "host": "bluewave-prd-router-0052",
+  "customer": "BlueWave Retail",
+  "landscape": "PRD",
+  "role": "router",
+  "status": "up",
+  "cloud": "GCP",
+  "region": "us-east-1",
+  "os": "Ubuntu 24.04",
+  "kernel": "6.8.0-55-generic",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 16384,
+  "updates_available": 19,
+  "ssh_running": true,
+  "disk_used_percent": 75,
+  "cert_days_remaining": 8,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}

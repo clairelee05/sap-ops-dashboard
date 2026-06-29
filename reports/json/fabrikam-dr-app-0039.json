@@ -1,0 +1,18 @@
+{
+  "host": "fabrikam-dr-app-0039",
+  "customer": "Fabrikam Energy",
+  "landscape": "DR",
+  "role": "app",
+  "status": "up",
+  "cloud": "AWS",
+  "region": "ap-northeast-2",
+  "os": "Ubuntu 22.04",
+  "kernel": "5.15.0-126-generic",
+  "sap_version": "S/4HANA 2022",
+  "memory_mb": 8192,
+  "updates_available": 0,
+  "ssh_running": false,
+  "disk_used_percent": 67,
+  "cert_days_remaining": 93,
+  "last_check_utc": "2026-06-25T19:08:04+00:00"
+}
